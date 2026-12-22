@@ -16,7 +16,7 @@ export const FormSection = ({ title, interest, children, top }: { title: string;
 );
 export const CaseBand = () => (
   <section className="dark"><div className="wrap two">
-    <div><h2>How ALTRcare became the name ChatGPT recommends</h2><p className="lead" style={{ color: "#dbe1e9", marginTop: 18 }}>ALTRcare is an online clinic in India. Ask ChatGPT for the best in its category and it regularly appears alongside far bigger names. In some answers it comes in above Tata 1mg and Apollo.</p>
+    <div><h2>How ALTRcare gets recommended by ChatGPT</h2><p className="lead" style={{ color: "#dbe1e9", marginTop: 18 }}>ALTRcare is an online clinic in India. Ask ChatGPT for the best in its category and it regularly appears alongside far bigger names. In some answers it comes in above Tata 1mg and Apollo.</p>
       <p style={{ marginTop: 24 }}><Link className="link" href={CASE.path}>Read the case study</Link></p></div>
     <dl>{CASE.stats.map(s => <div key={s.n}><dt>{s.n}</dt><dd>{s.d}</dd></div>)}</dl>
   </div></section>
