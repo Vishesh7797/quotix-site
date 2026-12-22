@@ -124,3 +124,12 @@ footer.site{padding:56px 0 110px;border-top:1px solid var(--line);font-size:15px
 @media(max-width:960px){.split,.two,.fit{grid-template-columns:minmax(0,1fr);gap:44px}.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--line)}.foot{grid-template-columns:1fr 1fr}.sec h2{max-width:24ch}}
 @media(max-width:640px){body{font-size:16.5px}.hero{padding:44px 0 60px}.sec,.dark,.formsec{padding:60px 0}.rows>li,.steps,.setup{grid-template-columns:minmax(0,1fr)}.offers a{grid-template-columns:1fr}form.lead-form{grid-template-columns:minmax(0,1fr);padding:22px 18px}.foot{grid-template-columns:1fr;gap:28px}.dark dl>div{grid-template-columns:108px 1fr;gap:16px}.dark dt{font-size:36px}.cw{right:12px;bottom:12px}.form-foot .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ALTRcare case study */
+.cs-logo{display:inline-block;margin:22px 0 26px}.cs-logo img{display:block;width:190px;height:auto}
+.cs-logo-w{display:block;width:170px;height:auto;margin-bottom:26px}
+.cs-hero h1{font-size:clamp(42px,4.8vw,64px)}
+.cs-shots{position:relative;padding:0 0 70px 0}
+.cs-desk{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.cs-phone{position:absolute;right:-10px;bottom:0;width:32%;height:auto;border-radius:18px;border:5px solid var(--ink)}
+@media(max-width:900px){.cs-shots{padding-bottom:56px}.cs-phone{right:0}}

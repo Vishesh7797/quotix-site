@@ -257,13 +257,13 @@ export const CLINIC_FAQS: Faq[] = [
 export const NAV = [...OFFERS.map(o => ({ href: `/${o.slug}`, label: o.slug === "seo" ? "SEO" : o.name })), { href: "/clinic-growth", label: "Clinic plans" }, { href: CASE.path, label: "Case study" }];
 export const INTERESTS = [...OFFERS.map(o => o.name), "Clinic growth plan", "Something else"];
 
-export function meta(path: string, title: string, description: string): Metadata {
+export function meta(path: string, title: string, description: string, image = { url: "/og.png", alt: "Quotix" }): Metadata {
   const full = path === "/" ? title : `${title} | Quotix`;
   return {
     title: { absolute: full }, description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Quotix", url: path, title: full, description, images: [{ url: "/og.png", width: 1200, height: 630, alt: "Quotix" }] },
-    twitter: { card: "summary_large_image", title: full, description, images: ["/og.png"] },
+    openGraph: { type: "website", siteName: "Quotix", url: path, title: full, description, images: [{ ...image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: full, description, images: [image.url] },
   };
 }
 

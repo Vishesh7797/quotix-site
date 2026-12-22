@@ -1,17 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FormSection, JsonLd } from "@/components/Bits";
 import { CASE, crumbLd, meta, orgLd, SITE } from "@/lib/site";
 
 const D = "How ALTRcare, a doctor-led online GLP-1 clinic in India, came to be named in 7 of 8 ChatGPT answers, and the search work and AI agents behind it.";
-export const metadata = meta(CASE.path, "Case Study: How ALTRcare Ranks in ChatGPT", D);
+export const metadata = meta(CASE.path, "Case Study: How ALTRcare Ranks in ChatGPT", D, { url: "/altrcare/og.png", alt: "Quotix case study: how ALTRcare gets recommended by ChatGPT" });
 
 export default function Page() {
   return (
     <main id="main">
-      <JsonLd graph={[orgLd, crumbLd("ALTRcare case study", CASE.path), { "@type": "Article", headline: "How ALTRcare gets recommended by ChatGPT", description: D, url: SITE.url + CASE.path, about: { "@type": "MedicalOrganization", name: "ALTRcare", url: "https://www.altrcare.com" }, image: SITE.url + "/og.png", datePublished: "2026-12-23", author: { "@id": SITE.url + "/#org" }, publisher: { "@id": SITE.url + "/#org" } }]} />
+      <JsonLd graph={[orgLd, crumbLd("ALTRcare case study", CASE.path), { "@type": "Article", headline: "How ALTRcare gets recommended by ChatGPT", description: D, url: SITE.url + CASE.path, about: { "@type": "MedicalOrganization", name: "ALTRcare", url: "https://www.altrcare.com", logo: SITE.url + "/altrcare/logo-green.webp" }, image: SITE.url + "/altrcare/og.png", datePublished: "2026-12-23", author: { "@id": SITE.url + "/#org" }, publisher: { "@id": SITE.url + "/#org" } }]} />
       <section className="hero"><div className="wrap"><nav className="crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / Case study</nav>
-        <h1 style={{ maxWidth: "17ch" }}>How ALTRcare gets recommended by ChatGPT</h1>
-        <p className="lead"><a className="link" href="https://www.altrcare.com">ALTRcare</a> is a doctor-led online GLP-1 clinic that treats patients across India by video. It competes with hospital chains and health apps that have far bigger budgets. In some ChatGPT answers it now comes in above Tata 1mg and Apollo.</p></div></section>
+        <div className="split cs-hero"><div>
+        <a className="cs-logo" href="https://www.altrcare.com"><Image src="/altrcare/logo-green.webp" alt="ALTRcare" width={560} height={86} priority unoptimized /></a>
+        <h1>How ALTRcare gets recommended by ChatGPT</h1>
+        <p className="lead"><a className="link" href="https://www.altrcare.com">ALTRcare</a> is a doctor-led online GLP-1 clinic that treats patients across India by video. It competes with hospital chains and health apps that have far bigger budgets. In some ChatGPT answers it now comes in above Tata 1mg and Apollo.</p></div>
+        <div className="cs-shots">
+          <Image className="cs-desk" src="/altrcare/home.webp" alt="The ALTRcare home page on a laptop" width={1400} height={783} priority sizes="(max-width:900px) 100vw, 560px" />
+          <Image className="cs-phone" src="/altrcare/doctors.webp" alt="The ALTRcare doctors page on a phone, with each doctor’s registration number" width={600} height={1200} sizes="190px" />
+        </div></div></div></section>
       <section className="dark"><div className="wrap two"><h2>The results</h2><div><dl>{CASE.stats.map((s, i) => <div key={s.n}><dt>{s.n}</dt><dd>{i === 0 ? "ChatGPT answers named ALTRcare when asked for the best online GLP-1 programs in India" : s.d}</dd></div>)}</dl><p className="src">Measured October 2026</p></div></div></section>
       <section className="sec" style={{ borderTop: 0 }}><div className="wrap two"><div><h2>The problem</h2></div><div className="prose">
         <p>A new clinic with a small team had two jobs to do at once. It had to get found next to companies everyone already knows, and it had to look after every patient without hiring a large staff.</p>
