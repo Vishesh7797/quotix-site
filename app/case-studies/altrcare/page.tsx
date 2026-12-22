@@ -11,14 +11,14 @@ export default function Page() {
       <JsonLd graph={[orgLd, crumbLd("ALTRcare case study", CASE.path), { "@type": "Article", headline: "How ALTRcare became the name ChatGPT recommends", description: D, url: SITE.url + CASE.path, image: SITE.url + "/og.png", datePublished: "2026-12-23", author: { "@id": SITE.url + "/#org" }, publisher: { "@id": SITE.url + "/#org" } }]} />
       <section className="hero"><div className="wrap"><nav className="crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / Case study</nav>
         <h1 style={{ maxWidth: "17ch" }}>How ALTRcare became the name ChatGPT recommends</h1>
-        <p className="lead">ALTRcare is a doctor-led online clinic in India. It competes with hospital chains and health apps that have far bigger budgets. In some ChatGPT answers it now comes in above Tata 1mg and Apollo.</p></div></section>
+        <p className="lead"><a className="link" href="https://www.altrcare.com">ALTRcare</a> is a doctor-led online clinic in India. It competes with hospital chains and health apps that have far bigger budgets. In some ChatGPT answers it now comes in above Tata 1mg and Apollo.</p></div></section>
       <section className="dark"><div className="wrap two"><h2>The results</h2><div><dl>{CASE.stats.map(s => <div key={s.n}><dt>{s.n}</dt><dd>{s.d}</dd></div>)}</dl><p className="src">Measured October 2026</p></div></div></section>
       <section className="sec" style={{ borderTop: 0 }}><div className="wrap two"><div><h2>The problem</h2></div><div className="prose">
         <p>A new clinic with a small team had two jobs to do at once. It had to get found next to companies everyone already knows, and it had to look after every patient without hiring a large staff.</p>
         <p>Outspending the big names was never going to work. Being the clearest answer to a patient’s question could.</p></div></div></section>
       <section className="sec"><div className="wrap two"><div><h2>Getting found</h2></div><ul className="rows">
-        <li><h3>Answer first</h3><p>More than 100 articles, each opening with a direct answer to one question patients ask.</p></li>
-        <li><h3>Facts in the open</h3><p>Prices, doctors and their registration details are on the page, so an assistant has something solid to quote.</p></li>
+        <li><h3>Answer first</h3><p>More than 100 <a className="link" href="https://www.altrcare.com/blog">articles</a>, each opening with a direct answer to one question patients ask.</p></li>
+        <li><h3>Facts in the open</h3><p><a className="link" href="https://www.altrcare.com/pricing">Prices</a>, <a className="link" href="https://www.altrcare.com/doctors">doctors</a> and their registration details are on the page, so an assistant has something solid to quote.</p></li>
         <li><h3>Built for machines too</h3><p>Structured data, an AI-readable site summary and instant indexing for every new page.</p></li>
         <li><h3>Checked every week</h3><p>The same buyer questions go to ChatGPT each week, and gaps become the next articles.</p></li></ul></div></section>
       <section className="sec"><div className="wrap two"><div><h2>Running the clinic</h2></div><ul className="rows">
