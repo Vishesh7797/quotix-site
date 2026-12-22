@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Msg = { role: "user" | "model"; text: string };
-const START = ["What does a WhatsApp bot do?", "How much does it cost?", "Can you set up my online clinic?"];
-const PATHS = /(\/(?:whatsapp-bot|seo|ai-implementation|online-clinic|clinic-growth|demo|contact|about|privacy)\b|[\w.+-]+@quotixai\.com)/g;
+const START = ["What can an AI agent do for me?", "How much does it cost?", "How did ALTRcare rank in ChatGPT?"];
+const PATHS = /(\/(?:whatsapp-bot|seo|ai-implementation(?:\/(?:customer-support|sales|operations))?|case-studies\/altrcare|online-clinic|clinic-growth|demo|contact|about|privacy)\b|[\w.+-]+@quotixai\.com)/g;
 
 const rich = (t: string) => t.split(PATHS).map((p, i) => i % 2 === 0 ? p : p.includes("@") ? <a className="link" key={i} href={`mailto:${p}`}>{p}</a> : <Link className="link" key={i} href={p}>quotixai.com{p}</Link>);
 
@@ -46,7 +46,7 @@ export default function ChatWidget() {
         <input ref={input} value={text} onChange={e => setText(e.target.value)} maxLength={600} aria-label="Your question" placeholder="Type your question" />
         <button className="btn" disabled={busy}>Send</button>
       </form>
-      <p className="cw-n">AI can get things wrong. Please don’t share health details here.</p>
+      <p className="cw-n">Please don’t share passwords or private details here.</p>
     </section>
   );
 }

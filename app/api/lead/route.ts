@@ -19,9 +19,9 @@ export async function POST(req: Request) {
   };
   const fields: Record<string, string> = {};
   if (lead.name.length < 2) fields.name = "Enter your name";
-  if (lead.business.length < 2) fields.business = "Enter your clinic or business name";
+  if (lead.business.length < 2) fields.business = "Enter your business name";
   const digits = lead.phone.replace(/\D/g, "");
-  if (digits.length < 10 || digits.length > 15) fields.phone = "Enter a phone number with at least 10 digits";
+  if (digits.length < 7 || digits.length > 15) fields.phone = "Enter a phone number with its country code";
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) fields.email = "Check this email address";
   if (Object.keys(fields).length) return Response.json({ error: "Check the highlighted fields", fields }, { status: 400 });
 

@@ -7,13 +7,13 @@ const PLANS = [
   { n: "Growth", p: "45,000", f: ["Everything in Essential", "10 reels a month instead of 5", "Review requests on WhatsApp after visits", "Google Business Profile management", "2 blogs a month"] },
   { n: "Flagship", p: "75,000", f: ["Everything in Growth", "15 reels a month, also posted as YouTube Shorts", "Recall campaigns for lapsed patients", "4 blogs a month instead of 2", "A second location or doctor", "Ads management (ad spend extra)", "Monthly review call"] },
 ];
-const D = "Reels from your own footage, WhatsApp reminders and Google and AI search upkeep for clinics in Indore. Fixed plans from ₹30,000 a month, no commission.";
-export const metadata = meta("/clinic-growth", "Clinic Marketing Plans in Indore from ₹30,000 a Month", D);
+const D = "Reels from your own footage, WhatsApp reminders and Google and AI search upkeep for clinics. Fixed plans from ₹30,000 a month, no commission.";
+export const metadata = meta("/clinic-growth", "Clinic Marketing Plans from ₹30,000 a Month", D);
 
 export default function Page() {
   return (
     <main id="main">
-      <JsonLd graph={[orgLd, crumbLd("Clinic growth plans", "/clinic-growth"), faqLd(CLINIC_FAQS), { "@type": "Service", name: "Clinic growth plans", description: D, url: SITE.url + "/clinic-growth", provider: { "@id": SITE.url + "/#org" }, areaServed: { "@type": "City", name: "Indore" }, offers: PLANS.map(p => ({ "@type": "Offer", name: p.n, price: p.p.replace(",", ""), priceCurrency: "INR", description: p.f.join(". ") })) }]} />
+      <JsonLd graph={[orgLd, crumbLd("Clinic growth plans", "/clinic-growth"), faqLd(CLINIC_FAQS), { "@type": "Service", name: "Clinic growth plans", description: D, url: SITE.url + "/clinic-growth", provider: { "@id": SITE.url + "/#org" }, offers: PLANS.map(p => ({ "@type": "Offer", name: p.n, price: p.p.replace(",", ""), priceCurrency: "INR", description: p.f.join(". ") })) }]} />
       <section className="hero"><div className="wrap"><nav className="crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / Clinic growth plans</nav>
         <h1 style={{ maxWidth: "15ch" }}>Your clinic, found online and remembered after the visit</h1>
         <p className="lead">You record a few clips on your phone. We turn them into reels, keep you visible on Google and in AI search, and remind patients to come back on WhatsApp. For dermatology, dental, IVF, hair transplant and cosmetic clinics.</p>

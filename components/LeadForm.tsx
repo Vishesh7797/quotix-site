@@ -55,13 +55,13 @@ export default function LeadForm({ interest = "" }: { interest?: string }) {
   return (
     <form className="lead-form" ref={form} onSubmit={submit} noValidate>
       {field("name", "Your name", { autoComplete: "name", maxLength: 100 })}
-      {field("business", "Clinic or business name", { autoComplete: "organization", maxLength: 150 })}
+      {field("business", "Business name", { autoComplete: "organization", maxLength: 150 })}
       {field("phone", "Phone or WhatsApp number", { type: "tel", inputMode: "tel", autoComplete: "tel", maxLength: 25 })}
       {field("email", "Email", { type: "email", autoComplete: "email", maxLength: 150 }, true)}
       <div className="f full"><label htmlFor="interest">What do you want help with?</label>
         <select id="interest" name="interest" defaultValue={interest || INTERESTS[0]}>{INTERESTS.map(i => <option key={i}>{i}</option>)}</select></div>
       <div className="f full"><label htmlFor="message">What’s happening today? <small>(optional)</small></label>
-        <textarea id="message" name="message" maxLength={2000} placeholder="For example: we get about 20 WhatsApp enquiries a day and reply to half of them" /></div>
+        <textarea id="message" name="message" maxLength={2000} placeholder="For example: two people spend every morning typing orders into our system" /></div>
       <div className="f trap" aria-hidden="true"><label htmlFor="website">Leave this empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div role="alert" style={{ display: "contents" }}>
         {note && <p className="note">{note}</p>}
